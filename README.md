@@ -93,9 +93,11 @@ This file is the handoff: what exists, why it was built this way, how to run it,
    docker run -it -p 7687:7687 -p 7444:7444 -p 3000:3000 memgraph/memgraph-platform
    ```
    Memgraph Lab (graph browser) is then at http://localhost:3000.
-4. Get the data. `archive/users.csv` and `archive/purchases.csv` are in the repo. Download the product data from
+4. The data is in the repo: `archive/users.csv`, `archive/purchases.csv` and `archive/amazon.csv` (the Kaggle
+   *Amazon Sales Dataset*). If `amazon.csv` is ever missing, download it from
    https://www.kaggle.com/datasets/karkavelrajaj/amazon-sales-dataset and save it as `archive/amazon.csv`
-   (directly inside `archive`, not in a sub-folder).
+   (directly inside `archive`, not in a sub-folder). Keep this repository private: the dataset has its own
+   licence, so check it on the Kaggle page before making the repo public.
 5. Build everything, in this order:
    ```
    python prepare_dataset.py        # amazon.csv -> products.csv (also re-points purchases.csv at the new products)
