@@ -1,0 +1,26 @@
+# Backend
+fastapi
+uvicorn
+pydantic
+requests
+pandas
+numpy
+
+# Knowledge graph (Memgraph speaks the Bolt protocol)
+neo4j
+
+# Models. transformers must be recent: the code uses the newer dtype= argument.
+torch
+transformers
+sentence-transformers
+
+# Vector index (built by vector_db.py, not used by the live chat yet).
+# On Windows, if chroma-hnswlib fails to build, install it with conda first:
+#   conda install -c conda-forge chroma-hnswlib
+chromadb
+
+# Translation (English -> Tamil / Hindi)
+deep-translator
+
+# Test UI
+streamlit

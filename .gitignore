@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# Local databases and caches (rebuilt by the scripts)
+chroma_db/
+
+# Data: users.csv and purchases.csv are kept, everything else in archive/ is not.
+# The product data comes from Kaggle (see README); products.csv is generated.
+archive/*
+!archive/users.csv
+!archive/purchases.csv
+
+# Editor / OS
+.vscode/
+.DS_Store
+Thumbs.db

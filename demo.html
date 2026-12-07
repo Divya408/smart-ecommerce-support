@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShopSmart</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#f1f3f6;color:#212121}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffe500;outline-offset:2px}
+
+.nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:18px;padding:10px 24px;background:#2874f0;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.logo{font-size:22px;font-weight:800;font-style:italic;letter-spacing:-.3px}
+.logo span{color:#ffe500}
+.search{flex:1;max-width:620px}
+.search input{width:100%;border:0;padding:10px 14px;border-radius:3px;font-size:14px}
+.nav-btn{background:none;border:0;color:#fff;font-size:14px;font-weight:600;position:relative;padding:6px 4px}
+.badge{position:absolute;top:-6px;right:-12px;background:#ff6161;border-radius:10px;font-size:11px;padding:1px 6px;display:none}
+
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 24px;background:#fff;border-bottom:1px solid #e0e0e0}
+.chip{white-space:nowrap;border:1px solid #d5d9e0;background:#fff;border-radius:18px;padding:6px 14px;font-size:13px;font-weight:600;color:#444}
+.chip.on{background:#2874f0;border-color:#2874f0;color:#fff}
+
+.promo{margin:16px 24px 0;padding:22px 28px;border-radius:6px;background:#ffe500;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.promo h1{margin:0 0 4px;font-size:26px}
+.promo p{margin:0;font-size:14px;color:#3a3a3a}
+.promo b{background:#212121;color:#ffe500;padding:8px 16px;border-radius:4px;font-size:14px}
+
+main{max-width:1240px;margin:0 auto;padding:0 24px 80px}
+.bar{display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px;gap:12px;flex-wrap:wrap}
+.bar h2{margin:0;font-size:18px}
+.bar small{color:#777;font-weight:400;margin-left:8px;font-size:13px}
+.bar select{padding:7px 10px;border:1px solid #d5d9e0;border-radius:4px;background:#fff;font-size:13px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.card{background:#fff;border-radius:6px;padding:14px;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.tile{position:relative;height:140px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:62px;margin-bottom:12px;overflow:hidden}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card h3{margin:0 0 4px;font-size:14px;line-height:1.3;min-height:36px}
+.cat{font-size:11.5px;color:#878787;margin-bottom:8px}
+.rate{align-self:flex-start;background:#388e3c;color:#fff;font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:3px;margin-bottom:8px}
+.price{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.now{font-size:17px;font-weight:700}
+.old{font-size:12.5px;color:#878787;text-decoration:line-through}
+.off{font-size:12.5px;font-weight:700;color:#388e3c}
+.add{margin-top:auto;border:0;background:#ff9f00;color:#fff;font-weight:700;padding:9px;border-radius:3px;font-size:13.5px}
+.add:hover{background:#e68f00}
+.empty{grid-column:1/-1;text-align:center;color:#777;padding:60px 0}
+
+.veil{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:200;display:none}
+.veil.open{display:block}
+.drawer{position:fixed;top:0;right:0;height:100%;width:400px;max-width:100%;background:#fff;z-index:210;transform:translateX(100%);transition:transform .22s ease;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.d-head{background:#2874f0;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.d-head h2{margin:0;font-size:17px}
+.d-head button{background:none;border:0;color:#fff;font-size:22px}
+.tabs{display:flex;border-bottom:1px solid #e0e0e0}
+.tabs button{flex:1;border:0;background:#fff;padding:11px;font-weight:600;color:#666;border-bottom:3px solid transparent}
+.tabs button.on{color:#2874f0;border-color:#2874f0}
+.d-body{flex:1;overflow-y:auto;padding:14px 18px}
+.line{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #eee}
+.line .em{position:relative;font-size:32px;width:52px;height:52px;border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+.line .em img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.line .t{flex:1;font-size:13.5px}
+.line .t b{display:block;margin-bottom:4px}
+.qty{display:inline-flex;align-items:center;gap:8px;margin-top:6px}
+.qty button{width:26px;height:26px;border-radius:50%;border:1px solid #ccc;background:#fff;font-size:15px;line-height:1}
+.rm{background:none;border:0;color:#2874f0;font-size:12.5px;font-weight:600;margin-left:8px}
+.d-foot{padding:14px 18px;border-top:1px solid #e0e0e0}
+.total{display:flex;justify-content:space-between;font-weight:700;font-size:16px;margin-bottom:12px}
+.place{width:100%;border:0;background:#fb641b;color:#fff;font-weight:700;font-size:15px;padding:12px;border-radius:3px}
+.order{border:1px solid #e0e0e0;border-radius:6px;padding:12px;margin-bottom:12px;font-size:13px}
+.order .oh{display:flex;justify-content:space-between;margin-bottom:6px}
+.order .oh b{color:#2874f0}
+.order .st{display:inline-block;background:#e6f4ea;color:#1e7e34;font-weight:700;font-size:11.5px;padding:2px 8px;border-radius:10px}
+.order .st.cancelled{background:#fdecea;color:#c62828}
+.order .st.return{background:#fff3e0;color:#e65100}
+.oa{display:flex;gap:8px;margin-top:10px}
+.oa button{border:1px solid #d5d9e0;background:#fff;border-radius:4px;padding:6px 10px;font-size:12px;font-weight:700;color:#444}
+.oa button.danger{color:#c62828;border-color:#f3c2c2}
+.oa button:hover{background:#f5f5f5}
+.note{color:#777;text-align:center;padding:40px 10px;font-size:14px}
+
+.toast{position:fixed;left:24px;bottom:24px;background:#212121;color:#fff;padding:11px 18px;border-radius:4px;font-size:13.5px;z-index:300;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none}
+.toast.show{opacity:1;transform:none}
+@media(max-width:600px){.nav{flex-wrap:wrap;padding:10px 14px}.search{order:3;flex-basis:100%;max-width:none}.promo{margin:14px}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="logo">Shop<span>Smart</span></div>
+  <div class="search"><input id="q" type="search" placeholder="Search for products, brands and more" aria-label="Search products"></div>
+  <button class="nav-btn" onclick="openDrawer('orders')">My Orders</button>
+  <button class="nav-btn" onclick="openDrawer('cart')">Cart<span class="badge" id="badge">0</span></button>
+</nav>
+
+<div class="chips" id="chips"></div>
+
+<section class="promo">
+  <div><h1>Big Shopping Days</h1><p>Free delivery on every order. Ask the chat assistant about any product, price or return.</p></div>
+  <b>Up to 40% off</b>
+</section>
+
+<main>
+  <div class="bar">
+    <h2>Products<small id="count"></small></h2>
+    <select id="sort" aria-label="Sort products">
+      <option value="rel">Sort: Relevance</option>
+      <option value="lo">Price: Low to High</option>
+      <option value="hi">Price: High to Low</option>
+      <option value="rt">Top Rated</option>
+    </select>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<div class="veil" id="veil" onclick="closeDrawer()"></div>
+<aside class="drawer" id="drawer" aria-label="Cart and orders">
+  <div class="d-head"><h2 id="dTitle">Your Cart</h2><button onclick="closeDrawer()" aria-label="Close">&times;</button></div>
+  <div class="tabs">
+    <button id="tCart" onclick="openDrawer('cart')">Cart</button>
+    <button id="tOrders" onclick="openDrawer('orders')">Orders</button>
+  </div>
+  <div class="d-body" id="dBody"></div>
+  <div class="d-foot" id="dFoot"></div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+const BACKEND_URL = (window.SUPPORT_WIDGET_CONFIG && window.SUPPORT_WIDGET_CONFIG.backendUrl) || "http://127.0.0.1:8001";
+let P = [];
+let CATS = [];
+const BG = ["#e8f0fe","#fdece9","#fff4e5","#f3ecfd","#fde7f3","#eafaf1","#fff8e1","#eefaf0","#eceff1","#eef1fb"];
+const bg = c => BG[CATS.indexOf(c) % BG.length];
+
+// Diverse image pool mapped by category or product hash
+const IMAGE_POOL = {
+    "Office Products": [
+        "https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=400&auto=format&fit=crop&q=80", // Desk setup
+        "https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?w=400&auto=format&fit=crop&q=80", // Chair
+        "https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=400&auto=format&fit=crop&q=80"  // Office supplies
+    ],
+    "Electronics": [
+        "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&auto=format&fit=crop&q=80", // Headphones
+        "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&auto=format&fit=crop&q=80", // Smartphone
+        "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&auto=format&fit=crop&q=80"  // Laptop
+    ],
+    "Toys & Games": [
+        "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=400&auto=format&fit=crop&q=80", // Toy train/set
+        "https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?w=400&auto=format&fit=crop&q=80"  // Board game
+    ],
+    "Clothing & Accessories": [
+        "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=400&auto=format&fit=crop&q=80", // T-shirt
+        "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&auto=format&fit=crop&q=80"  // Shoes
+    ]
+};
+
+function getProductImage(product) {
+    const cat = product.cat || "General";
+    const pool = IMAGE_POOL[cat] || [
+        "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&auto=format&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&auto=format&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&auto=format&fit=crop&q=80"
+    ];
+    // Pick a consistent image from the pool based on the product ID hash
+    const index = hashOf(product.id) % pool.length;
+    return pool[index];
+}
+
+const EMOJI_BY_WORD = [
+    [/foot|shoe|sneaker/i, "👟"], [/headphone|earphone|earbud|audio/i, "🎧"],
+    [/watch|wearable/i, "⌚"], [/laptop|notebook|computer/i, "💻"],
+    [/phone|mobile/i, "📱"], [/camera/i, "📷"], [/book/i, "📘"],
+    [/kitchen|cookware/i, "🍳"], [/bed|furniture|sofa|chair|desk/i, "🛋️"],
+    [/beauty|skincare|makeup|perfume|fragrance/i, "🧴"],
+    [/sport|fitness|outdoor|bike|cycle/i, "🏃"], [/toy|game/i, "🧩"],
+    [/grocery|food|snack|coffee/i, "☕"], [/auto|car|vehicle/i, "🚗"],
+    [/office/i, "🖇️"], [/cloth|shirt|dress|apparel|fashion/i, "👕"],
+];
+function emojiFor(name, cat, sub) {
+    const text = `${name} ${cat} ${sub}`;
+    for (const [re, emo] of EMOJI_BY_WORD) if (re.test(text)) return emo;
+    return "🛍️";
+}
+function hashOf(str) { let h = 0; for (const c of String(str)) h = (Math.imul(h, 131) + c.charCodeAt(0)) >>> 0; return h; }
+function rateFor(id) { return (3.6 + (hashOf(id) % 13) / 10).toFixed(1); }
+function oldPriceFor(id, price) { const pct = 10 + (hashOf(id + "x") % 31); return +(price / (1 - pct / 100)).toFixed(2); }
+
+async function loadProducts() {
+    const grid = $("#grid");
+    grid.innerHTML = `<p class="empty">Loading products...</p>`;
+    try {
+        const res = await fetch(`${BACKEND_URL}/products?limit=300`);
+        if (!res.ok) throw new Error(`Server responded with ${res.status}`);
+        const rows = await res.json();
+        P = rows.map(r => ({
+            id: r.id, name: r.name, cat: r.category || "General", subcategory: r.subcategory || "",
+            price: Number(r.price) || 0,
+            old: r.old_price != null ? Number(r.old_price) : oldPriceFor(r.id, Number(r.price) || 0),
+            rate: rateFor(r.id),
+            emoji: emojiFor(r.name, r.category, r.subcategory),
+        }));
+        CATS = [...new Set(P.map(p => p.cat))];
+        renderChips();
+        renderGrid();
+    } catch (err) {
+        grid.innerHTML = `<p class="empty">Could not load products from the backend (${esc(err.message)}).<br>Make sure main.py is running at ${esc(BACKEND_URL)}, then reload this page.</p>`;
+    }
+}
+
+const store = {
+  get(k,d){ try{ const v=JSON.parse(localStorage.getItem(k)); return v==null?d:v; }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+};
+let cart = store.get("ss_cart",{}), orders = store.get("ss_orders",[]);
+let view = {q:"", cat:"All", sort:"rel"};
+
+const $ = s => document.querySelector(s);
+const money = n => "$" + n.toFixed(2);
+const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function toast(msg){
+  const t=$("#toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(toast.h); toast.h=setTimeout(()=>t.classList.remove("show"),1800);
+}
+
+function renderChips(){
+  $("#chips").innerHTML = ["All",...CATS].map((c,i)=>
+    `<button class="chip ${c===view.cat?"on":""}" data-i="${i}">${esc(c)}</button>`).join("");
+}
+$("#chips").addEventListener("click",e=>{
+  const b=e.target.closest(".chip"); if(!b) return;
+  view.cat = ["All",...CATS][+b.dataset.i]; renderChips(); renderGrid();
+});
+
+function renderGrid(){
+  let L = P.filter(p => (view.cat==="All"||p.cat===view.cat) && (p.name+" "+p.cat).toLowerCase().includes(view.q));
+  if(view.sort==="lo") L.sort((a,b)=>a.price-b.price);
+  if(view.sort==="hi") L.sort((a,b)=>b.price-a.price);
+  if(view.sort==="rt") L.sort((a,b)=>b.rate-a.rate);
+  $("#count").textContent = L.length + (L.length===1?" item":" items");
+  $("#grid").innerHTML = L.length ? L.map(p=>`
+    <article class="card">
+      <div class="tile" style="background:${bg(p.cat)}" aria-hidden="true">
+        <img src="${getProductImage(p)}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove()">
+      </div>
+      <h3>${esc(p.name)}</h3>
+      <div class="cat">${esc(p.cat)}</div>
+      <div class="rate">${p.rate} ★</div>
+      <div class="price"><span class="now">${money(p.price)}</span><span class="old">${money(p.old)}</span><span class="off">${Math.round(100-p.price/p.old*100)}% off</span></div>
+      <button class="add" onclick="addToCart('${p.id}')">Add to cart</button>
+    </article>`).join("") : `<p class="empty">No products match "${esc(view.q)}". Try another word or pick All.</p>`;
+}
+
+function saveCart(){
+  store.set("ss_cart",cart);
+  const n = Object.values(cart).reduce((a,b)=>a+b,0);
+  const b=$("#badge"); b.textContent=n; b.style.display=n?"block":"none";
+}
+function addToCart(id){ cart[id]=(cart[id]||0)+1; saveCart(); toast("Added to cart"); if($("#drawer").classList.contains("open")) openDrawer("cart"); }
+function changeQty(id,d){ cart[id]=(cart[id]||0)+d; if(cart[id]<=0) delete cart[id]; saveCart(); openDrawer("cart"); }
+function removeItem(id){ delete cart[id]; saveCart(); openDrawer("cart"); }
+const cartLines = () => Object.entries(cart).map(([id,q])=>({...P.find(p=>p.id==id),q}));
+
+function openDrawer(v){
+  $("#drawer").classList.add("open"); $("#veil").classList.add("open");
+  $("#tCart").classList.toggle("on", v==="cart"); $("#tOrders").classList.toggle("on", v==="orders");
+  $("#dTitle").textContent = v==="cart" ? "Your Cart" : "My Orders";
+  const body=$("#dBody"), foot=$("#dFoot");
+  if(v==="cart"){
+    const L=cartLines(), total=L.reduce((s,i)=>s+i.price*i.q,0);
+    body.innerHTML = L.length ? L.map(i=>`
+      <div class="line">
+        <div class="em" style="background:${bg(i.cat)}">
+          <img src="${getProductImage(i)}" alt="${esc(i.name)}" onerror="this.remove()">
+        </div>
+        <div class="t"><b>${esc(i.name)}</b>${money(i.price)}
+          <div class="qty"><button onclick="changeQty('${i.id}',-1)" aria-label="Decrease">&minus;</button>${i.q}<button onclick="changeQty('${i.id}',1)" aria-label="Increase">+</button><button class="rm" onclick="removeItem('${i.id}')">Remove</button></div>
+        </div>
+      </div>`).join("") : `<p class="note">Your cart is empty. Add something from the store and it will show up here.</p>`;
+    foot.innerHTML = L.length ? `<div class="total"><span>Total</span><span>${money(total)}</span></div><button class="place" onclick="placeOrder()">Place order</button>` : "";
+  } else {
+    body.innerHTML = orders.length ? orders.map(o=>{
+      const statusClass = o.status==="Cancelled" ? "cancelled" : (o.status==="Return requested" ? "return" : "");
+      const actions = o.status==="Confirmed"
+        ? `<div class="oa"><button onclick="requestReturn('${o.id}')">Return item</button><button class="danger" onclick="cancelOrder('${o.id}')">Cancel order</button></div>`
+        : "";
+      return `
+      <div class="order">
+        <div class="oh"><b>${o.id}</b><span class="st ${statusClass}">${esc(o.status)}</span></div>
+        <div style="color:#777;margin-bottom:6px">${esc(o.date)}</div>
+        ${o.items.map(i=>`<div>${i.q} &times; ${esc(i.name)}</div>`).join("")}
+        <div style="margin-top:6px;font-weight:700">Total ${money(o.total)}</div>
+        ${actions}
+      </div>`;
+    }).join("") : `<p class="note">No orders yet. Place one and it will be listed here.</p>`;
+    foot.innerHTML = "";
+  }
+}
+function closeDrawer(){ $("#drawer").classList.remove("open"); $("#veil").classList.remove("open"); }
+
+function placeOrder(){
+  const L=cartLines(); if(!L.length) return;
+  orders.unshift({
+    id:"ORD-"+Math.floor(100000+Math.random()*900000),
+    date:new Date().toLocaleString(),
+    items:L.map(i=>({name:i.name,q:i.q,price:i.price})),
+    total:L.reduce((s,i)=>s+i.price*i.q,0),
+    status:"Confirmed"
+  });
+  store.set("ss_orders",orders); cart={}; saveCart();
+  toast("Order placed"); openDrawer("orders");
+}
+
+function cancelOrder(id){
+  const o = orders.find(x=>x.id===id); if(!o) return;
+  o.status = "Cancelled";
+  store.set("ss_orders",orders);
+  toast("Order cancelled"); openDrawer("orders");
+}
+function requestReturn(id){
+  const o = orders.find(x=>x.id===id); if(!o) return;
+  o.status = "Return requested";
+  store.set("ss_orders",orders);
+  toast("Return requested"); openDrawer("orders");
+}
+
+$("#q").addEventListener("input",e=>{ view.q=e.target.value.trim().toLowerCase(); renderGrid(); });
+$("#sort").addEventListener("change",e=>{ view.sort=e.target.value; renderGrid(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeDrawer(); });
+
+saveCart();
+loadProducts();
+</script>
+
+<script>
+  window.SUPPORT_WIDGET_CONFIG = {
+    backendUrl: "http://127.0.0.1:8001",
+    title: "ShopSmart Support",
+    subtitle: "Ask about products, prices or returns",
+    accentColor: "#2874f0"
+  };
+</script>
+<script src="widget.js"></script>
+</body>
+</html>
